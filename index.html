@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KaamConnect</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#087e70;color:white;padding:25px 18px}
+header h1{margin:0;font-size:28px}
+header p{margin-bottom:0}
+main{padding:16px}
+.box{background:white;padding:18px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+input,select,button{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #ccc;font-size:16px}
+button{background:#087e70;color:white;border:0;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#e7f5f1;padding:16px;border-radius:12px;text-align:center}
+.worker{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>KaamConnect 🛠️</h1>
+<p>Kaam dhoondo. Kaam karwao.</p>
+</header>
+
+<main>
+<div class="box">
+<h2>KaamConnect mein swagat hai!</h2>
+<p>Apne aas-paas kaam karne wale log dhoondhein.</p>
+<input id="city" placeholder="Apna shehar likhein">
+<input id="search" placeholder="Kaunsa worker chahiye?">
+<button onclick="findWorker()">Worker dhoondhein</button>
+</div>
+
+<div class="box">
+<h3>Kaam ki categories</h3>
+<div class="grid">
+<div class="item" onclick="choose('Plumber')">🔧 Plumber</div>
+<div class="item" onclick="choose('Electrician')">⚡ Electrician</div>
+<div class="item" onclick="choose('Carpenter')">🪚 Carpenter</div>
+<div class="item" onclick="choose('Painter')">🎨 Painter</div>
+<div class="item" onclick="choose('Cleaner')">🧹 Cleaner</div>
+<div class="item" onclick="choose('Labour')">👷 Labour</div>
+</div>
+</div>
+
+<div class="box">
+<h3>Workers</h3>
+<div id="results">
+<div class="worker">
+<strong>Ramesh</strong><br>Plumber<br>Prayagraj
+</div>
+<div class="worker">
+<strong>Suresh</strong><br>Electrician<br>Prayagraj
+</div>
+<div class="worker">
+<strong>Amit</strong><br>Painter<br>Prayagraj
+</div>
+<div class="worker">
+<strong>Rahul</strong><br>Carpenter<br>Prayagraj
+</div>
+</div>
+</div>
+
+<div class="box">
+<h3>Worker registration</h3>
+<input id="name" placeholder="Aapka naam">
+<input id="skill" placeholder="Aapka kaam / skill">
+<input id="location" placeholder="Aapka shehar">
+<button onclick="register()">Register karein</button>
+</div>
+
+<div class="box">
+<h3>Kaam ki request</h3>
+<input id="job" placeholder="Kaunsa kaam karwana hai?">
+<input id="jobcity" placeholder="Shehar">
+<button onclick="requestJob()">Kaam ki request bhejein</button>
+</div>
+</main>
+
+<script>
+function choose(skill){
+document.getElementById('search').value=skill;
+findWorker();
+}
+function findWorker(){
+let s=document.getElementById('search').value.toLowerCase();
+let c=document.getElementById('city').value.toLowerCase();
+let workers=document.querySelectorAll('.worker');
+workers.forEach(w=>{
+let t=w.innerText.toLowerCase();
+w.style.display=(t.includes(s)&&t.includes(c))?'block':'none';
+});
+}
+function register(){
+let n=document.getElementById('name').value;
+let s=document.getElementById('skill').value;
+let c=document.getElementById('location').value;
+if(!n||!s||!c){alert('Sabhi details bharein');return;}
+let d=document.createElement('div');
+d.className='worker';
+d.innerHTML='<strong>'+n+'</strong><br>'+s+'<br>'+c;
+document.getElementById('results').appendChild(d);
+alert('Demo registration ho gaya!');
+}
+function requestJob(){
+let j=document.getElementById('job').value;
+let c=document.getElementById('jobcity').value;
+if(!j||!c){alert('Details bharein');return;}
+alert('Demo request ban gayi! Kaam: '+j+' | Shehar: '+c);
+}
+</script>
+</body>
+</html>
